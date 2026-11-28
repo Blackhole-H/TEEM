@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 462" width="1200" height="462" role="img" aria-label="TEEM framework: task-guided evidence planning produces an ordered plan of grounded subtask-linked targets; event-driven evidence sampling selects one RGB record per plan node using motion prominence P, target-region quality Q and temporal stability S; selected records enter the receiving policy's native memory pathway.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9aa1ab"/>
+    </marker>
+    <marker id="arAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0d6e62"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="462" fill="#ffffff"/>
+
+  <g font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif">
+
+    <!-- ============ row labels ============ -->
+    <text x="36" y="42" font-size="11" font-weight="600" letter-spacing="0.9" fill="#6b7280">(a) TASK-GUIDED EVIDENCE PLANNING</text>
+    <text x="36" y="232" font-size="11" font-weight="600" letter-spacing="0.9" fill="#6b7280">(b) EVENT-DRIVEN EVIDENCE SAMPLING</text>
+
+    <!-- ============ (a) row 1 ============ -->
+    <rect x="36" y="60" width="196" height="80" rx="10" fill="#f7f8f7" stroke="#e4e6e9"/>
+    <text x="52" y="86" font-size="13" font-weight="600" fill="#14161a">Initialization inputs</text>
+    <text x="52" y="106" font-size="10.5" fill="#6b7280">instruction · initial RGB</text>
+    <text x="52" y="121" font-size="10.5" fill="#6b7280">task-family specification</text>
+
+    <rect x="268" y="60" width="210" height="80" rx="10" fill="#ffffff" stroke="#bcd9d3" stroke-width="1.4"/>
+    <rect x="268" y="60" width="4" height="80" rx="2" fill="#0d6e62"/>
+    <text x="284" y="86" font-size="13" font-weight="600" fill="#14161a">VLM planner</text>
+    <text x="284" y="106" font-size="10.5" fill="#6b7280">two passes: decompose,</text>
+    <text x="284" y="121" font-size="10.5" fill="#6b7280">then regularize by spec</text>
+
+    <rect x="516" y="60" width="196" height="80" rx="10" fill="#ffffff" stroke="#e4e6e9"/>
+    <text x="532" y="86" font-size="13" font-weight="600" fill="#14161a">Ordered evidence plan</text>
+    <text x="532" y="106" font-size="10.5" fill="#6b7280">subtask · evidence ·</text>
+    <text x="532" y="121" font-size="10.5" fill="#6b7280">target IDs</text>
+
+    <rect x="752" y="60" width="170" height="80" rx="10" fill="#ffffff" stroke="#e4e6e9"/>
+    <text x="768" y="86" font-size="13" font-weight="600" fill="#14161a">GroundingDINO</text>
+    <text x="768" y="108" font-size="10.5" fill="#6b7280">target regions Ω</text>
+    <text x="768" y="123" font-size="10.5" fill="#6b7280">one slot per node</text>
+
+    <line x1="236" y1="100" x2="262" y2="100" stroke="#9aa1ab" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="482" y1="100" x2="510" y2="100" stroke="#9aa1ab" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="716" y1="100" x2="746" y2="100" stroke="#9aa1ab" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- ============ (b) row 2 ============ -->
+    <rect x="36" y="250" width="196" height="110" rx="10" fill="#f7f8f7" stroke="#e4e6e9"/>
+    <text x="52" y="276" font-size="13" font-weight="600" fill="#14161a">Observations</text>
+    <text x="52" y="296" font-size="10.5" fill="#6b7280">RGB per step + proprio</text>
+    <text x="52" y="311" font-size="10.5" fill="#6b7280">event cues:</text>
+    <g font-size="9.5" fill="#3a4048">
+      <rect x="52" y="320" width="56" height="22" rx="6" fill="#ffffff" stroke="#e4e6e9"/>
+      <text x="80" y="335" text-anchor="middle">visual Δ</text>
+      <rect x="114" y="320" width="54" height="22" rx="6" fill="#ffffff" stroke="#e4e6e9"/>
+      <text x="141" y="335" text-anchor="middle">motion</text>
+      <rect x="174" y="320" width="54" height="22" rx="6" fill="#ffffff" stroke="#e4e6e9"/>
+      <text x="201" y="335" text-anchor="middle">gripper</text>
+    </g>
+
+    <rect x="268" y="250" width="210" height="110" rx="10" fill="#ffffff" stroke="#bcd9d3" stroke-width="1.4"/>
+    <rect x="268" y="250" width="4" height="110" rx="2" fill="#0d6e62"/>
+    <text x="284" y="276" font-size="13" font-weight="600" fill="#14161a">Event window</text>
+    <text x="284" y="296" font-size="10.5" fill="#6b7280">candidates gathered around</text>
+    <text x="284" y="311" font-size="10.5" fill="#6b7280">an interaction boundary</text>
+    <text x="284" y="334" font-size="10" fill="#a86200">only <tspan font-style="italic">when</tspan> to look, not what</text>
+
+    <rect x="516" y="250" width="196" height="110" rx="10" fill="#ffffff" stroke="#bcd9d3" stroke-width="1.4"/>
+    <rect x="516" y="250" width="4" height="110" rx="2" fill="#0d6e62"/>
+    <text x="532" y="276" font-size="13" font-weight="600" fill="#14161a">Selection</text>
+    <g font-size="10" fill="#6b7280">
+      <text x="532" y="298" font-size="11" font-weight="700" font-style="italic" fill="#0a5850">P</text>
+      <text x="550" y="298">motion prominence</text>
+      <text x="532" y="316" font-size="11" font-weight="700" font-style="italic" fill="#0a5850">Q</text>
+      <text x="550" y="316">target-region quality</text>
+      <text x="532" y="334" font-size="11" font-weight="700" font-style="italic" fill="#0a5850">S</text>
+      <text x="550" y="334">temporal stability</text>
+    </g>
+
+    <rect x="752" y="250" width="170" height="110" rx="10" fill="#ffffff" stroke="#e4e6e9"/>
+    <text x="768" y="276" font-size="13" font-weight="600" fill="#14161a">Selected records</text>
+    <text x="768" y="296" font-size="10.5" fill="#6b7280">one per plan node</text>
+    <text x="768" y="313" font-size="10.5" fill="#0d6e62">z1 … zN, ordered</text>
+    <text x="768" y="331" font-size="10" fill="#6b7280">Q first, S breaks ties</text>
+
+    <line x1="236" y1="305" x2="262" y2="305" stroke="#9aa1ab" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="482" y1="305" x2="510" y2="305" stroke="#9aa1ab" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="716" y1="305" x2="746" y2="305" stroke="#9aa1ab" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- ============ receiving policy ============ -->
+    <rect x="966" y="60" width="198" height="270" rx="12" fill="#f7f8f7" stroke="#e4e6e9"/>
+    <text x="982" y="88" font-size="13" font-weight="600" fill="#14161a">Memory-capable VLA</text>
+    <text x="982" y="106" font-size="10.5" fill="#6b7280">native memory pathway</text>
+    <line x1="982" y1="120" x2="1148" y2="120" stroke="#e4e6e9"/>
+    <text x="982" y="140" font-size="10" fill="#6b7280">records → evidence slots</text>
+
+    <g>
+      <rect x="982" y="152" width="166" height="26" rx="7" fill="#ffffff" stroke="#bcd9d3"/>
+      <text x="992" y="169" font-size="10.5" font-weight="500" fill="#0a5850">EventVLA</text>
+      <text x="1138" y="169" font-size="8.5" fill="#9aa1ab" text-anchor="end">KEM slots</text>
+
+      <rect x="982" y="184" width="166" height="26" rx="7" fill="#ffffff" stroke="#bcd9d3"/>
+      <text x="992" y="201" font-size="10.5" font-weight="500" fill="#0a5850">MemoryVLA</text>
+      <text x="1138" y="201" font-size="8.5" fill="#9aa1ab" text-anchor="end">E of K</text>
+
+      <rect x="982" y="216" width="166" height="26" rx="7" fill="#ffffff" stroke="#bcd9d3"/>
+      <text x="992" y="233" font-size="10.5" font-weight="500" fill="#0a5850">π0.5</text>
+      <text x="1138" y="233" font-size="8.5" fill="#9aa1ab" text-anchor="end">history input</text>
+    </g>
+
+    <line x1="982" y1="256" x2="1148" y2="256" stroke="#e4e6e9"/>
+    <text x="982" y="276" font-size="10" fill="#6b7280">backbone &amp; action head</text>
+    <text x="982" y="290" font-size="10" fill="#6b7280">unchanged, no retraining</text>
+
+    <!-- action chunk -->
+    <rect x="966" y="366" width="198" height="58" rx="10" fill="#fdf4e6" stroke="#e8cfa8"/>
+    <text x="982" y="390" font-size="13" font-weight="600" fill="#14161a">Action chunk</text>
+    <text x="982" y="409" font-size="9.5" fill="#8a6a3a">πθ(x, o_t, M_t) → a_t:t+H−1</text>
+
+    <line x1="1065" y1="330" x2="1065" y2="360" stroke="#9aa1ab" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- ============ cross links ============ -->
+    <line x1="922" y1="100" x2="958" y2="100" stroke="#0d6e62" stroke-width="1.6" marker-end="url(#arAccent)"/>
+    <line x1="922" y1="305" x2="958" y2="305" stroke="#0d6e62" stroke-width="1.6" marker-end="url(#arAccent)"/>
+
+    <!-- ============ note ============ -->
+    <text x="36" y="452" font-size="10.5" fill="#9aa1ab" font-style="italic">Planning runs once at initialization; sampling runs online, and the selected records reuse the policy's existing memory pathway.</text>
+  </g>
+</svg>

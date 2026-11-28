@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEEM — Task-Guided Event Evidence Memory for Long-Horizon Manipulation</title>
+<meta name="description" content="TEEM: task-guided event evidence memory for long-horizon manipulation.">
+<meta property="og:title" content="TEEM — Task-Guided Event Evidence Memory for Long-Horizon Manipulation">
+<meta property="og:description" content="Task-guided event evidence memory for long-horizon manipulation.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6e62'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='36' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span>TEEM</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#videos">Videos</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker">Long-Horizon Vision-Language-Action</p>
+      <h1>TEEM</h1>
+      <p class="subtitle">Task-Guided Event Evidence Memory for Long-Horizon Manipulation</p>
+      <p class="lede">TEEM plans which target-conditioned evidence each subtask needs, then scores event&#8209;triggered observations within those target regions to preserve the visual information required by later actions.</p>
+
+      <p class="authors">
+        Bang Hu<sup>1</sup>,
+        Jiacheng Liu<sup>2</sup>,
+        Ping Chen<sup>1</sup>,
+        Fan Zhang<sup>1</sup>,
+        Wei Cao<sup>1</sup>
+      </p>
+      <p class="affil">
+        <sup>1</sup>&nbsp;Fudan University &nbsp;&middot;&nbsp;
+        <sup>2</sup>&nbsp;Westlake University
+      </p>
+
+      <div class="btns">
+        <span class="btn btn-primary btn-soon" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 2v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          Paper
+          <span class="btn-note">arXiv soon</span>
+        </span>
+        <span class="btn btn-soon" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18c-4 1.2-4-2-5.5-2.5M15 21v-3.4c0-1 .1-1.4-.5-2 2.3-.3 4.5-1.1 4.5-5a3.9 3.9 0 0 0-1.1-2.7 3.6 3.6 0 0 0-.1-2.7s-1.1-.3-3.6 1.3a12 12 0 0 0-6.4 0C5.3 5.9 4.2 6.2 4.2 6.2a3.6 3.6 0 0 0-.1 2.7A3.9 3.9 0 0 0 3 11.6c0 3.9 2.2 4.7 4.5 5-.4.4-.5.9-.5 1.6V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Code
+          <span class="btn-note">in the future</span>
+        </span>
+        <a class="btn" href="#citation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4a4 4 0 0 1-4 4M14 7h4v4a4 4 0 0 1-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          BibTeX
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABSTRACT ==================== -->
+  <section id="abstract" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Abstract</p>
+
+      <ul class="abs-points">
+        <li><strong>Plan by subtask and target.</strong> The VLM organizes a task into ordered subtasks, each linked to the target regions and evidence needed later.</li>
+        <li><strong>Score evidence at the active target.</strong> Event cues propose when to inspect; target-conditioned quality determines whether the active target contains useful evidence.</li>
+        <li><strong>Write into native policy memory.</strong> TEEM supplies selected RGB records through each VLA policy's existing memory pathway.</li>
+      </ul>
+
+      <button class="abs-toggle" type="button" id="absToggle" aria-expanded="false" aria-controls="absFull">
+        <span class="abs-toggle-text">Read full abstract</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="abs-full" id="absFull" hidden>
+        <div class="prose">
+          <p>Memory remains a challenge in long-horizon robotic manipulation, particularly for VLA policies that must rely on visual information that may disappear before a later action requires it. We introduce <strong>TEEM</strong> (Task-Guided Event Evidence Memory), which uses subtask-linked targets to guide the sampling of task-relevant visual evidence.</p>
+          <p>At initialization, a VLM planner organizes the instruction into ordered, subtask-linked targets and evidence descriptions. During execution, we use <strong>motion prominence <em>P</em></strong> to identify observations near deceleration-to-stability transitions, <strong>target-conditioned visual quality <em>Q</em></strong> to evaluate the active target regions, and <strong>temporal stability <em>S</em></strong> to select a representative RGB observation for each plan node. TEEM supplies these observations through the receiving policy's native memory pathway without changing its backbone or action generation mechanism.</p>
+          <p>We evaluate TEEM with MemoryVLA on LIBERO-Long, with EventVLA on RoboTwin-MeM, and on three physical-robot tasks. On LIBERO-Long, TEEM matches or improves success on every evaluated task, raising mean success from 90.0% to 91.8% on Long-10 and from 93.4% to 94.2% on the selected Long-90 subset. On RoboTwin-MeM, TEEM reaches an 86.0% mean success rate, compared with 77.1% for EventVLA under the same evaluation. On a DOBOT CR5V it raises a π<sub>0.5</sub> policy from 0% to 93.3% mean success across three tasks. These results show that TEEM improves access to earlier visual evidence across distinct VLA memory pathways and physical-robot execution.</p>
+        </div>
+      </div>
+
+      <figure class="figure fig-abs">
+        <img src="assets/figs/teem-overview.png" alt="Motivation and overview. (a) Two rollouts share the same current view but end differently because the evidence they need has already left the frame. (b) Goal-directed attention and event cues in human cognition. (c) TEEM planning, sparse RGB evidence sampling and a memory-capable VLA whose backbone is unchanged." data-zoom>
+        <figcaption><strong>Figure 1 of the paper</strong> &middot; <strong>(a)</strong> Two rollouts reach the same current view but need different actions &mdash; the evidence that separates them has already left the frame. <strong>(b)</strong> Humans handle this with goal-directed attention and event cues: what matters, and when it appears. <strong>(c)</strong> TEEM mirrors that loop &mdash; plan the evidence from the task, sample sparse RGB evidence at events, and write it into the policy's existing memory pathway without touching the backbone.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== METHOD ==================== -->
+  <section id="method" class="sec sec-wash">
+    <div class="wrap">
+      <p class="eyebrow">Method</p>
+      <h2>Plan by target. Sample evidence when it matters.</h2>
+      <p class="prose-p">TEEM first decomposes an instruction into ordered subtasks linked to target regions and evidence slots. During execution, event cues propose candidate moments, while target-conditioned scoring determines which observations to retain.</p>
+
+      <figure class="figure figure-arch">
+        <img src="assets/figs/teem-architecture.png" alt="TEEM architecture: (a) task-guided evidence planning builds an ordered evidence plan from the instruction and initial frame; (b) event-driven evidence sampling opens candidate windows and selects the retained frame by motion prominence, target-region quality and temporal stability, feeding selected RGB records into the VLA policy's native memory interface." data-zoom>
+        <figcaption>Method overview &middot; <strong>(a)</strong> Task-guided planning turns the instruction and the initial frame into ordered subtask nodes, each owning one evidence slot. <strong>(b)</strong> Event-driven sampling opens candidate windows on interaction cues, and <em>P</em>, <em>Q</em> and <em>S</em> pick the representative frame; the selected RGB records enter the policy through its native memory interface.</figcaption>
+      </figure>
+
+      <p class="prose-p">Given instruction <em>x</em>, observation <em>o<sub>t</sub></em> and history <em>M<sub>t</sub></em>, a memory-capable VLA predicts an action chunk <em>a<sub>t:t+H−1</sub></em> = π<sub>θ</sub>(<em>x</em>, <em>o<sub>t</sub></em>, <em>M<sub>t</sub></em>). TEEM only determines which historical RGB observations populate <em>M<sub>t</sub></em>: the receiving policy keeps its own visual encoder, memory reader and action-generation mechanism. Nothing is retrained.</p>
+
+      <div class="msteps">
+        <article class="mstep">
+          <div class="mstep-rail"><span class="step-no">01</span></div>
+          <div class="mstep-body">
+            <h3>Plan subtasks and their targets</h3>
+            <p>At task initialization, a VLM uses the instruction, the initial image and a task-family specification to build an ordered plan of <em>N</em> nodes <em>g<sub>k</sub></em> = (<em>s<sub>k</sub></em>, <em>e<sub>k</sub></em>, <em>R<sub>k</sub></em>): a subtask, the evidence to retain for later actions, and the target regions that matter for it. <em>R<sub>k</sub></em> is a set, not a single box &mdash; one subtask usually watches several regions at once, such as the object being moved and the receptacle it goes into. GroundingDINO resolves every region in the set into an area Ω<sub>r</sub> of the initial image, and the node yields one record <em>z<sub>k</sub></em> for the whole subtask, drawn from all of its regions together.</p>
+            <div class="plan-ex">
+              <p class="plan-ex-q">Instruction &middot; “Put the soup can and tomato sauce into the basket.”</p>
+              <ol class="plan-list">
+                <li>
+                  <span class="plan-id">S1</span>
+                  <span class="plan-move">Soup can &rarr; Basket</span>
+                  <span class="plan-tg">target &middot; Soup can + Basket</span>
+                  <span class="plan-ev">Evidence &middot; the soup can is inside the basket</span>
+                </li>
+                <li>
+                  <span class="plan-id">S2</span>
+                  <span class="plan-move">Sauce bottle &rarr; Basket</span>
+                  <span class="plan-tg">target &middot; Sauce bottle + Basket</span>
+                  <span class="plan-ev">Evidence &middot; the sauce bottle is inside the basket</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <article class="mstep">
+          <div class="mstep-rail"><span class="step-no">02</span></div>
+          <div class="mstep-body">
+            <h3>Score evidence at the active target</h3>
+            <p>During execution, physical and visual event cues &mdash; a gripper open or close, a motion-state change, a global visual change &mdash; open candidate windows. A cue says <em>when</em> a potentially informative interaction happens; it never decides which visual content is stored. Each candidate is then evaluated against the target regions assigned to the active subtask.</p>
+            <p>The active node moves on in two cases: the target set changes &mdash; the plan advances to the next subtask, or the regions the current subtask watches are no longer the ones on screen &mdash; or no candidate has beaten the running best for <em>B</em> = 100 steps. No second VLM call, no extra prompt.</p>
+          </div>
+        </article>
+
+        <article class="mstep">
+          <div class="mstep-rail"><span class="step-no">03</span></div>
+          <div class="mstep-body">
+            <h3>Write selected evidence to policy memory</h3>
+            <p>TEEM stores the selected RGB observation in the evidence slot of the active plan step, together with its source time. The receiving VLA then reads the record through its native memory pathway, with its backbone and action-generation mechanism unchanged. We demonstrate this interface with EventVLA, MemoryVLA and π<sub>0.5</sub>.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-h">What makes a candidate worth keeping</h3>
+      <p class="prose-p">Two criteria decide what may enter a record. Both are read on the active subtask's target regions, and every score below is ablated in the results.</p>
+
+      <div class="crit">
+        <div class="crit-head">
+          <span class="crit-name">Target importance</span>
+          <span class="crit-of"><em>Q</em> &middot; <em>P</em></span>
+        </div>
+        <p class="crit-desc">Prioritises observations relevant to the current subtask's target: physical event cues identify candidate moments, and target-region quality and motion prominence decide which of those moments carries the evidence.</p>
+        <div class="scores">
+          <div class="score">
+            <span class="score-glyph">Q</span>
+            <div>
+              <h4>Target-region quality</h4>
+              <p>An illumination-normalised appearance change between the initial image and a candidate, averaged over the target regions of the active subtask and normalised by their area, so a small unmasked fragment cannot score high. Change elsewhere in the scene does not raise the score.</p>
+            </div>
+          </div>
+          <div class="score">
+            <span class="score-glyph">P</span>
+            <div>
+              <h4>Motion prominence</h4>
+              <p>A robust peak over the local velocity trajectory (median/MAD-normalised), which favours the settle that follows an interaction over the fastest frame inside it. It supplies the timing that target-region quality cannot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crit">
+        <div class="crit-head">
+          <span class="crit-name">Target sparsity</span>
+          <span class="crit-of"><em>S</em></span>
+        </div>
+        <p class="crit-desc">Consolidates repeated views of the same event into one record, while preserving distinct task-relevant occurrences.</p>
+        <div class="scores">
+          <div class="score">
+            <span class="score-glyph">S</span>
+            <div>
+              <h4>Temporal stability</h4>
+              <p>The fraction of pixels in the target regions that stay consistent over the following <em>J</em> observations. Among candidates within ε<sub>Q</sub> of the best quality, it keeps a settled representative instead of a transient or half-occluded view.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESULTS ==================== -->
+  <section id="results" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Results</p>
+      <h2>Success improves without retraining.</h2>
+      <p class="prose-p">Each pairing keeps the policy checkpoint, action-generation settings and evaluation conditions fixed; only the source of memory entries changes. The MemoryVLA comparison additionally uses a matched total memory budget.</p>
+
+      <div class="table-wrap">
+        <table class="res">
+          <caption>Summary &middot; Mean success rate (%) on the three evaluation settings. Baseline is the receiving policy with its own native memory.</caption>
+          <thead>
+            <tr><th>Benchmark</th><th>Policy</th><th>Baseline</th><th>+ TEEM</th><th>&Delta;</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="task">LIBERO-Long-10</td><td>MemoryVLA</td><td>90.0</td><td class="best">91.8</td><td class="delta">+1.8</td></tr>
+            <tr><td class="task">LIBERO-Long-90 (part)</td><td>MemoryVLA</td><td>93.4</td><td class="best">94.2</td><td class="delta">+0.8</td></tr>
+            <tr><td class="task">RoboTwin-MeM</td><td>EventVLA</td><td>77.1</td><td class="best">86.0</td><td class="delta">+8.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fig-pair">
+        <figure class="figure figure-table">
+          <img src="assets/figs/table-libero.png" alt="Per-task success rate on LIBERO-Long-10 and on the evaluated LIBERO-Long-90 subset, native versus TEEM." data-zoom>
+          <figcaption>Table 1 of the paper &middot; Per-task success rate (%) on LIBERO-Long-10 and the evaluated LIBERO-Long-90 subset. Largest gains: Two moka pots +8, Mug +6.</figcaption>
+        </figure>
+
+        <figure class="figure figure-table">
+          <img src="assets/figs/table-robotwin.png" alt="Success rate on the eight RoboTwin-MeM tasks, grouped by the number of keyframes each task requires, with the TEEM ablations in the last block." data-zoom>
+          <figcaption>Table 2 of the paper &middot; Success rate (%) on RoboTwin-MeM with EventVLA, grouped by the number of keyframes <em>n</em> each task requires, plus the ablation of the three selection scores. TEEM averages 86.0% against 77.1% for EventVLA; disabling any one of <em>Q</em>, <em>P</em> or <em>S</em> drops the mean to 58.3% or below.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIDEOS ==================== -->
+  <section id="videos" class="sec sec-wash">
+    <div class="wrap">
+      <p class="eyebrow">Task Videos</p>
+      <h2>Simulation task results.</h2>
+      <p class="prose-p">Here we show TEEM + MemoryVLA on LIBERO-Long and TEEM + EventVLA on RoboTwin-MeM, one initial state per task, re-encoded for the web. Clips play muted while they are on screen &mdash; click a clip to open it full size.</p>
+
+      <div class="vgroup vgroup-square">
+        <div class="vgroup-head">
+          <h3>LIBERO-Long-10</h3>
+          <p class="pill">TEEM + MemoryVLA</p>
+        </div>
+        <div class="video-grid">
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task0.mp4" poster="assets/videos/libero10/task0.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task0 Soup</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task1.mp4" poster="assets/videos/libero10/task1.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task1 Cheese</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task2.mp4" poster="assets/videos/libero10/task2.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task2 Moka pot</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task3.mp4" poster="assets/videos/libero10/task3.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task3 Black bowl</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task4.mp4" poster="assets/videos/libero10/task4.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task4 Mugs</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task5.mp4" poster="assets/videos/libero10/task5.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task5 Book</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task6.mp4" poster="assets/videos/libero10/task6.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task6 Mug pudding</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task7.mp4" poster="assets/videos/libero10/task7.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task7 Soup cheese</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task8.mp4" poster="assets/videos/libero10/task8.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task8 Two moka pots</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero10/task9.mp4" poster="assets/videos/libero10/task9.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task9 Mug</strong></figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <div class="vgroup vgroup-square">
+        <div class="vgroup-head">
+          <h3>LIBERO-Long-90</h3>
+          <p class="pill">TEEM + MemoryVLA</p>
+        </div>
+        <div class="video-grid">
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task1.mp4" poster="assets/videos/libero90/task1.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task1 Bowl atop</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task3.mp4" poster="assets/videos/libero90/task3.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task3 Rear butter</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task4.mp4" poster="assets/videos/libero90/task4.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task4 Front butter</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task5.mp4" poster="assets/videos/libero90/task5.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task5 Pudding</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task8.mp4" poster="assets/videos/libero90/task8.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task8 Bowl</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task21.mp4" poster="assets/videos/libero90/task21.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task21 Pan (K. 3)</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task23.mp4" poster="assets/videos/libero90/task23.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task23 Open/close</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task45.mp4" poster="assets/videos/libero90/task45.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task45 Pan (K. 9)</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task63.mp4" poster="assets/videos/libero90/task63.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task63 Stack L→R</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/libero90/task64.mp4" poster="assets/videos/libero90/task64.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Task64 Stack R→L</strong></figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <div class="vgroup vgroup-4x2">
+        <div class="vgroup-head">
+          <h3>RoboTwin-MeM</h3>
+          <p class="pill">TEEM + EventVLA</p>
+        </div>
+        <div class="video-grid">
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/robotwin/cover_blocks.mp4" poster="assets/videos/robotwin/cover_blocks.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Cover Blocks</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/robotwin/press_button.mp4" poster="assets/videos/robotwin/press_button.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Press Button</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/robotwin/put_back.mp4" poster="assets/videos/robotwin/put_back.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Put Back</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/robotwin/reproduce_route.mp4" poster="assets/videos/robotwin/reproduce_route.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Reproduce Route</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/robotwin/rearrange_blocks.mp4" poster="assets/videos/robotwin/rearrange_blocks.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Rearrange Blocks</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/robotwin/find_seal_and_seal_stamp.mp4" poster="assets/videos/robotwin/find_seal_and_seal_stamp.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Find Seal and Seal Stamp</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/robotwin/pick_objects_in_order.mp4" poster="assets/videos/robotwin/pick_objects_in_order.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Pick Objects in Order</strong></figcaption>
+        </figure>
+        <figure class="video-card">
+          <div class="video-frame">
+            <video data-src="assets/videos/robotwin/pick_the_unhidden_block.mp4" poster="assets/videos/robotwin/pick_the_unhidden_block.jpg" muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption><strong>Pick the Unhidden Block</strong></figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CITATION ==================== -->
+  <section id="citation" class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Citation</p>
+      <h2>If TEEM is useful for your work.</h2>
+      <div class="bib">
+        <button class="copy" type="button" data-copy="#bibtex">Copy</button>
+<pre id="bibtex">@article{hu2026teem,
+  title   = {TEEM: Task-Guided Event Evidence Memory for
+             Long-Horizon Manipulation},
+  author  = {Hu, Bang and Liu, Jiacheng and Chen, Ping and
+             Zhang, Fan and Cao, Wei},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+      </div>
+
+      <p class="built-on">
+        Built on
+        <a href="https://github.com/Sage-PhysicalAI/EventVLA">EventVLA</a>,
+        <a href="https://github.com/shihao1895/MemoryVLA">MemoryVLA</a>,
+        <a href="https://github.com/RoboTwin-Platform/RoboTwin">RoboTwin&nbsp;2.0</a>
+        and <a href="https://libero-project.github.io/">LIBERO</a>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 TEEM Project &nbsp;&middot;&nbsp; Page style inspired by <a href="https://nerfies.github.io/">Nerfies</a>.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden><img alt="Enlarged figure"><video id="lightboxVideo" controls playsinline hidden></video></div>
+<script src="assets/main.js"></script>
+</body>
+</html>
