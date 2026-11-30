@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# experiment output — never commit these
+outputs/
+checkpoints/
+wandb/
+*.log
+
+# NOTE: do NOT ignore *.png / *.jpg / *.mp4 here.
+# docs/assets holds the figures and clips the project page needs.

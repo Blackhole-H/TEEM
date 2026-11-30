@@ -4,7 +4,7 @@
 
 Bang Hu, Jiacheng Liu, Ping Chen, Fan Zhang, Wei Cao
 
-> Project page: `https://<username>.github.io/TEEM/` · Paper: arXiv (soon)
+> Project page: `https://blackhole-h.github.io/TEEM/` · Paper: [arXiv:2611.37109](https://arxiv.org/abs/2611.37109)
 
 TEEM keeps the visual evidence a long-horizon task needs before it leaves the
 view. At task initialisation a VLM planner turns the instruction into ordered
@@ -33,11 +33,14 @@ the project page in `docs/` documents the method and the evaluation.
 ## Citation
 
 ```bibtex
-@article{hu2026teem,
-  title   = {TEEM: Task-Guided Event Evidence Memory for Long-Horizon Manipulation},
-  author  = {Hu, Bang and Liu, Jiacheng and Chen, Ping and Zhang, Fan and Cao, Wei},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+@misc{hu2026teem,
+  title         = {TEEM: Task-Guided Event Evidence Memory for Long-Horizon Manipulation},
+  author        = {Hu, Bang and Liu, Jiacheng and Chen, Ping and Zhang, Fan and Cao, Wei},
+  year          = {2026},
+  eprint        = {2611.37109},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.37109}
 }
 ```
 
